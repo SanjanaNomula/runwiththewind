@@ -1,2 +1,3 @@
-# run-with-the-wind
+# Run With the Wind
+
 Website for the Run With the Wind running community
