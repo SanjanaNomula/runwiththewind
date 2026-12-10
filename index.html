@@ -237,7 +237,7 @@ const menuButton=document.querySelector('.mobile-menu');const nav=document.query
 .community-overview-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
 @media (max-width: 700px) { .community-overview { margin-top: 24px !important; padding-top: 24px !important; } .community-overview-photo { margin-top: 20px; border-radius: 7px; } }
 
-  :root[data-theme="dark"],
+:root[data-theme="dark"],
 :root[data-theme="dusk"] {
   --paper: #121715;
   --ink: #f3f1e8;
@@ -258,6 +258,22 @@ const menuButton=document.querySelector('.mobile-menu');const nav=document.query
   background: #0c1210 !important;
   color: #f3f1e8 !important;
 }
+
+:root[data-theme="dark"] .footer,
+:root[data-theme="dusk"] .footer,
+:root[data-theme="dark"] .nav-drop-menu,
+:root[data-theme="dusk"] .nav-drop-menu,
+:root[data-theme="dark"] .contact-form input,
+:root[data-theme="dark"] .contact-form select,
+:root[data-theme="dark"] .contact-form textarea,
+:root[data-theme="dusk"] .contact-form input,
+:root[data-theme="dusk"] .contact-form select,
+:root[data-theme="dusk"] .contact-form textarea {
+  background: #0c1210 !important;
+  color: #f3f1e8 !important;
+  border-color: var(--line) !important;
+}
+
 </style>
 <script>
 const navLinks = [...document.querySelectorAll('.navlinks > a:not(.pill), .nav-drop-btn, .nav-drop-menu a')];
