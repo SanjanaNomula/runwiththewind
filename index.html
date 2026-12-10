@@ -23,8 +23,7 @@
 /* Keep the real community photos visible as soon as the homepage opens. */
 .photo-tile{position:relative;overflow:hidden;background-size:cover!important;background-position:center!important}
 .photo-tile img{display:block!important;position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
-body:not(.view-mode) #events .events-lower,
-body:not(.view-mode) #events .results,
+body:not(.view-mode) #events,
 body:not(.view-mode) #store {
   display: none !important;
 }
@@ -36,7 +35,74 @@ body.view-mode main > section.active-view {
   display: block !important;
   min-height: calc(100svh - 160px);
 }
-.navlinks > a:not(.pill).active {
+body.sub-upcoming #events .events-lower,
+body.sub-upcoming #events .results {
+  display: none !important;
+}
+body.sub-past #events .event-feature {
+  display: none !important;
+}
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.nav-drop-btn .chev {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+.nav-dropdown:hover .chev {
+  transform: rotate(180deg);
+}
+.nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  min-width: 210px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 8px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 999;
+}
+.nav-dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 16px;
+}
+.nav-dropdown:hover .nav-drop-menu,
+.nav-dropdown.open .nav-drop-menu {
+  display: flex;
+}
+.nav-drop-menu a {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #16241c;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-drop-menu a:hover {
+  background: #f4f6f2;
+  color: var(--orange);
+}
+.navlinks > a:not(.pill).active,
+.nav-drop-btn.active {
   color: var(--orange);
   border-bottom: 2px solid var(--orange);
   padding-bottom: 4px;
@@ -44,7 +110,7 @@ body.view-mode main > section.active-view {
 </style>
 </head>
 <body>
-<header class="wrap nav" id="top"><a class="brand" href="#top" aria-label="Run With the Wind home"><img class="brand-logo" src="run-with-the-wind-logo.png" alt="Run With the Wind Run Club. Your pace, your breeze"></a><button class="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="navlinks" aria-label="Main navigation"><a href="#top">Home</a><a href="#about">About</a><a href="#events">Events</a><a href="#founder">Founder</a><a href="#training">Training &amp; Coaching</a><a href="#store">Store</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="pill orange" href="#contact">Join Strava Club <span class="arrow">↗</span></a><img class="partner-logo" src="manavi-wealth-logo.png" alt="Manavi Wealth">
+<header class="wrap nav" id="top"><a class="brand" href="#top" aria-label="Run With the Wind home"><img class="brand-logo" src="run-with-the-wind-logo.png" alt="Run With the Wind Run Club. Your pace, your breeze"></a><button class="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="navlinks" aria-label="Main navigation"><a href="#top">Home</a><a href="#about">About</a><div class="nav-dropdown"><a href="#events" class="nav-drop-btn">Events <span class="chev">▾</span></a><div class="nav-drop-menu"><a href="#events-upcoming">Upcoming Events</a><a href="#events-past">Past Events</a></div></div><a href="#founder">Founder</a><a href="#training">Training &amp; Coaching</a><a href="#store">Store</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="pill orange" href="#contact">Join Strava Club <span class="arrow">↗</span></a><img class="partner-logo" src="manavi-wealth-logo.png" alt="Manavi Wealth">
 
 </nav></header>
 <main>
