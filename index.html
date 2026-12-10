@@ -189,7 +189,7 @@ if (dropdown && dropBtn) {
 
 function showView(hash) {
   const cleanHash = (hash || '#top').toLowerCase();
-  document.body.classList.remove('sub-upcoming', 'sub-past');
+  document.body.classList.remove('sub-upcoming', 'sub-past', 'view-founder');
 
   let targetId = cleanHash.replace('#', '');
   if (targetId === 'events-upcoming') {
@@ -213,6 +213,10 @@ function showView(hash) {
   }
 
   document.body.classList.add('view-mode');
+  if (targetId === 'founder') {
+    document.body.classList.add('view-founder');
+  }
+
   document.querySelectorAll('main > section').forEach(sec => {
     const isMatch = sec.id === targetId;
     sec.classList.toggle('active-view', isMatch);
