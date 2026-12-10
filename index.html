@@ -192,7 +192,13 @@ main > section:has(.club-pillars) .club-pillar { min-width: 0; padding: 26px 22p
 <style>
 body:not(.view-mode) #gallery { display: none !important; }
 </style>
-</head>
+<style>
+.site-views,.site-credit{position:fixed;bottom:18px;z-index:1000;display:inline-flex;align-items:center;min-height:32px;border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.site-views{left:18px;padding:5px 10px;background:rgba(18,37,31,.94)}
+.site-views img{display:block;height:18px;width:auto}
+.site-credit{right:18px;padding:0 13px;background:rgba(18,37,31,.94);color:#f5f3ed;font:600 11px/1.2 var(--body);letter-spacing:.02em}
+@media(max-width:600px){.site-views,.site-credit{bottom:12px;min-height:30px}.site-views{left:12px}.site-credit{right:12px;font-size:10px;padding:0 10px}}
+</style></head>
 <body>
 <header class="wrap nav" id="top"><a class="brand" href="#top" aria-label="Run With the Wind home"><img class="brand-logo" src="run-with-the-wind-logo.png" alt="Run With the Wind Run Club. Your pace, your breeze"></a><button class="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="navlinks" aria-label="Main navigation"><a href="#top">Home</a><a href="#about">About</a><div class="nav-dropdown"><a href="#events" class="nav-drop-btn">Events <span class="chev">▾</span></a><div class="nav-drop-menu"><a href="#events-upcoming">Upcoming Events</a><a href="#events-past">Past Events</a></div></div><a href="#founder">Founder</a><a href="#training">Training &amp; Coaching</a><a href="#store">Store</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="pill orange" href="#contact">Join Strava Club <span class="arrow">↗</span></a><img class="partner-logo" src="manavi-wealth-logo.png" alt="Manavi Wealth">
 
