@@ -161,10 +161,35 @@ const menuButton=document.querySelector('.mobile-menu');const nav=document.query
 @media (max-width: 700px) { .community-overview { margin-top: 24px !important; padding-top: 24px !important; } .community-overview-photo { margin-top: 20px; border-radius: 7px; } }
 </style>
 <script>
-const navLinks = [...document.querySelectorAll('.navlinks > a:not(.pill)')];
+const navLinks = [...document.querySelectorAll('.navlinks > a:not(.pill), .nav-drop-btn, .nav-drop-menu a')];
+const dropdown = document.querySelector('.nav-dropdown');
+const dropBtn = document.querySelector('.nav-drop-btn');
+
+if (dropdown && dropBtn) {
+  dropBtn.addEventListener('click', (e) => {
+    if (window.innerWidth <= 900 || !location.hash.startsWith('#events')) {
+      e.preventDefault();
+      dropdown.classList.toggle('open');
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+  });
+}
 
 function showView(hash) {
-  const targetId = (hash || '#top').replace('#', '');
+  const cleanHash = (hash || '#top').toLowerCase();
+  document.body.classList.remove('sub-upcoming', 'sub-past');
+
+  let targetId = cleanHash.replace('#', '');
+  if (targetId === 'events-upcoming') {
+    targetId = 'events';
+    document.body.classList.add('sub-upcoming');
+  } else if (targetId === 'events-past') {
+    targetId = 'events';
+    document.body.classList.add('sub-past');
+  }
+
   const targetEl = document.getElementById(targetId);
 
   if (!targetId || targetId === 'top' || !targetEl) {
@@ -184,7 +209,11 @@ function showView(hash) {
     sec.style.display = '';
   });
 
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + targetId));
+  navLinks.forEach(a => {
+    const href = (a.getAttribute('href') || '').toLowerCase();
+    a.classList.toggle('active', href === cleanHash || (targetId === 'events' && href === '#events' && !cleanHash.startsWith('#events-')));
+  });
+  if (dropdown) dropdown.classList.remove('open');
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -201,5 +230,3 @@ document.addEventListener('click', (e) => {
 window.addEventListener('popstate', () => showView(location.hash));
 showView(location.hash || '#top');
 </script>
-</body>
-</html>
