@@ -213,7 +213,7 @@ function showView(hash) {
 
   if (!targetId || targetId === 'top' || !targetEl) {
     document.body.classList.remove('view-mode');
-    document.querySelectorAll('main > section').forEach(s => s.classList.remove('active-view'));
+    document.querySelectorAll('main > *').forEach(s => s.classList.remove('active-view'));
     const trainingSec = document.getElementById('training');
     if (trainingSec) trainingSec.style.display = 'none';
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#top'));
@@ -226,7 +226,7 @@ function showView(hash) {
     document.body.classList.add('view-founder');
   }
 
-  document.querySelectorAll('main > section').forEach(sec => {
+  document.querySelectorAll('main > *').forEach(sec => {
     const isMatch = sec.id === targetId;
     sec.classList.toggle('active-view', isMatch);
     sec.style.display = '';
