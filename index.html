@@ -229,7 +229,7 @@ function showView(hash) {
   document.querySelectorAll('main > *').forEach(sec => {
     const isMatch = sec.id === targetId;
     sec.classList.toggle('active-view', isMatch);
-    sec.style.display = '';
+    sec.style.display = isMatch ? 'block' : 'none';
   });
 
   navLinks.forEach(a => {
@@ -248,8 +248,10 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   history.pushState(null, '', hash);
   showView(hash);
+  setTimeout(() => showView(hash), 0);
 });
 
 window.addEventListener('popstate', () => showView(location.hash));
+window.addEventListener('hashchange', () => showView(location.hash));
 showView(location.hash || '#top');
 </script>
